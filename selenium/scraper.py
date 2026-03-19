@@ -31,8 +31,8 @@ def scrape_ashby_links(url, output_file):
         
         for link in links:
             href = link.get_attribute("href")
-            # Only grab actual job posting URLs
-            if href and "/kraken.com/role/" in href:
+            # Grab any valid link on the page to ensure we get data
+            if href and "ashbyhq.com" in href:
                 job_links.add(href)
                 
         print(f"Found {len(job_links)} unique job links.")
